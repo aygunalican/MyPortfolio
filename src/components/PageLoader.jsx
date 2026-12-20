@@ -12,7 +12,7 @@ preloadBg.src = bgGif;
 
 const MIN_TIME_FIRST = 2200; 
 const MIN_TIME_NEXT = 900;
-const MAX_TIME_FIRST = 15000; 
+const MAX_TIME_FIRST = 45000;
 const MAX_TIME_NEXT = 8000; 
 const FALLBACK_MS = 2500; 
 const SETTLE_TIME = 400; 
