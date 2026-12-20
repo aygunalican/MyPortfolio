@@ -1,184 +1,533 @@
+@import url("https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&display=swap");
+
 .contact {
-    width: 100%;
-    height: 100vh;
-    display: flex;
-    align-items: center;
+  --s: 0.98;
+  --letter-x: 7vw;
+  --letter-y: 0px;
+  --bg-zoom: 0.84;
+  --bg-pos: 50% 50%;
+
+  position: relative;
+  height: 100vh;
+  min-height: 640px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  padding: 0 var(--letter-x);
+  box-sizing: border-box;
+  overflow: hidden;
+  background: #05070b;
+  color: #2b1d12;
+}
+
+.contact__bg {
+  --fx: linear-gradient(
+    to right,
+    transparent 0,
+    rgba(0, 0, 0, 0.22) 3%,
+    rgba(0, 0, 0, 0.65) 6.5%,
+    #000 11%,
+    #000 89%,
+    rgba(0, 0, 0, 0.65) 93.5%,
+    rgba(0, 0, 0, 0.22) 97%,
+    transparent 100%
+  );
+  --fy: linear-gradient(
+    to bottom,
+    transparent 0,
+    rgba(0, 0, 0, 0.22) 3%,
+    rgba(0, 0, 0, 0.65) 6.5%,
+    #000 11%,
+    #000 89%,
+    rgba(0, 0, 0, 0.65) 93.5%,
+    rgba(0, 0, 0, 0.22) 97%,
+    transparent 100%
+  );
+
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: var(--bg-pos);
+  transform: scale(var(--bg-zoom));
+  -webkit-mask-image: var(--fx), var(--fy);
+  -webkit-mask-composite: source-in;
+  mask-image: var(--fx), var(--fy);
+  mask-composite: intersect;
+}
+
+.contact__bg--fill {
+  transform: scale(1.3);
+  filter: blur(22px) brightness(0.3) saturate(0.6);
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    transparent 0,
+    rgba(0, 0, 0, 0.5) 12%,
+    #000 26%,
+    #000 74%,
+    rgba(0, 0, 0, 0.5) 88%,
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    to bottom,
+    transparent 0,
+    rgba(0, 0, 0, 0.5) 12%,
+    #000 26%,
+    #000 74%,
+    rgba(0, 0, 0, 0.5) 88%,
+    transparent 100%
+  );
+  -webkit-mask-composite: source-over;
+  mask-composite: add;
+}
+
+.contact::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(
+      to bottom,
+      #05070b 0,
+      rgba(5, 7, 11, 0.75) 3%,
+      rgba(5, 7, 11, 0.3) 7%,
+      rgba(5, 7, 11, 0) 13%
+    ),
+    linear-gradient(
+      to top,
+      #05070b 0,
+      rgba(5, 7, 11, 0.75) 3%,
+      rgba(5, 7, 11, 0.3) 7%,
+      rgba(5, 7, 11, 0) 13%
+    ),
+    radial-gradient(
+      ellipse at 50% 50%,
+      rgba(0, 0, 0, 0) 55%,
+      rgba(3, 4, 7, 0.75) 100%
+    );
+}
+
+.perch {
+  position: absolute;
+  z-index: 2;
+  width: 8px;
+  height: 8px;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+
+.perch::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: clamp(110px, 11vw, 180px);
+  height: clamp(18px, 1.8vw, 30px);
+  transform: translate(-46%, -40%);
+  border-radius: 50%;
+  background: radial-gradient(
+    ellipse at center,
+    rgba(0, 0, 0, 0.65) 0%,
+    rgba(0, 0, 0, 0) 70%
+  );
+  opacity: 0;
+  transition: opacity 0.35s ease;
+}
+
+.perch.is-home::before {
+  opacity: 1;
+}
+
+.perch--back {
+  left: 70%;
+  top: 12%;
+  z-index: auto;
+}
+
+.perch--back::before {
+  display: none;
+}
+
+.credit {
+  position: absolute;
+  z-index: 2;
+  right: 14px;
+  bottom: 8px;
+  margin: 0;
+  font-family: "IM Fell English", Georgia, serif;
+  font-size: 0.72rem;
+  font-style: italic;
+  color: rgba(220, 228, 245, 0.45);
+  pointer-events: none;
+}
+
+.letter-stage {
+  --lh: calc(34px * var(--s));
+
+  position: relative;
+  z-index: 3;
+  width: calc(700px * var(--s));
+  max-width: 100%;
+  top: var(--letter-y);
+  transform: rotate(-1.2deg);
+  animation: letter-in 0.9s cubic-bezier(0.2, 0.9, 0.25, 1) both;
+}
+
+.letter {
+  position: relative;
+}
+
+.letter__sheet {
+  --edge-blue: 0.5;
+
+  position: relative;
+  aspect-ratio: 1000 / 686;
+  padding:
+    clamp(calc(40px * var(--s)), 8%, calc(64px * var(--s)))
+    clamp(calc(38px * var(--s)), 11%, calc(78px * var(--s)))
+    clamp(calc(70px * var(--s)), 14%, calc(96px * var(--s)));
+  background: var(--parchment) 0 0 / 100% 100% no-repeat;
+  filter:
+    drop-shadow(0 0 1.5px rgba(150, 195, 255, 0.55))
+    drop-shadow(0 0 14px rgba(90, 140, 220, 0.28))
+    drop-shadow(0 18px 22px rgba(4, 12, 32, 0.65));
+  font-family: "IM Fell English", "Palatino Linotype", Georgia, serif;
+  font-size: calc(1.08rem * var(--s));
+  transform-origin: 50% 50%;
+}
+
+.letter__sheet::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(
+    ellipse at 28% 52%,
+    rgba(110, 160, 235, 0) 45%,
+    rgba(110, 160, 235, var(--edge-blue)) 100%
+  );
+  -webkit-mask: var(--parchment) 0 0 / 100% 100% no-repeat;
+  mask: var(--parchment) 0 0 / 100% 100% no-repeat;
+  mix-blend-mode: color;
+}
+
+.letter__content {
+  position: relative;
+  transition: opacity 0.25s ease;
+}
+
+.letter__head {
+  display: flex;
+  align-items: center;
+  gap: calc(14px * var(--s));
+  margin-bottom: calc(14px * var(--s));
+}
+
+.letter__initial {
+  flex: none;
+  width: calc(72px * var(--s));
+  height: calc(72px * var(--s));
+  border-radius: 3px;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.45);
+}
+
+.letter__head h1 {
+  margin: 0;
+  font-family: "GameOfThrones", "IM Fell English", serif;
+  font-size: calc(1.65rem * var(--s));
+  font-weight: normal;
+  letter-spacing: 0.04em;
+  color: #2b1608;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  gap: calc(8px * var(--s)) calc(22px * var(--s));
+}
+
+.line {
+  display: block;
+  line-height: var(--lh);
+  margin-bottom: calc(4px * var(--s));
+}
+
+.line > span {
+  font-style: italic;
+  color: #4a3320;
+}
+
+.letter input,
+.letter textarea {
+  display: block;
+  width: 100%;
+  margin: 0;
+  padding: 0 2px;
+  border: 0;
+  border-bottom: 1.5px solid rgba(43, 29, 18, 0.45);
+  border-radius: 0;
+  background: transparent;
+  outline: none;
+  font: inherit;
+  line-height: var(--lh);
+  color: #1d1209;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.letter input:focus,
+.letter textarea:focus {
+  border-bottom-color: #6e1d22;
+  box-shadow: 0 1px 0 rgba(110, 29, 34, 0.35);
+}
+
+.letter ::placeholder {
+  color: rgba(74, 51, 32, 0.45);
+  font-style: italic;
+}
+
+.letter textarea {
+  resize: none;
+  border: 0;
+  background-image: repeating-linear-gradient(
+    transparent 0,
+    transparent calc(var(--lh) - 1.5px),
+    rgba(43, 29, 18, 0.3) calc(var(--lh) - 1.5px),
+    rgba(43, 29, 18, 0.3) var(--lh)
+  );
+  background-attachment: local;
+}
+
+.letter__sign {
+  margin: calc(10px * var(--s)) 0 0;
+  font-style: italic;
+  color: #4a3320;
+}
+
+.letter__sign b {
+  font-weight: normal;
+  font-family: "GameOfThrones", "IM Fell English", serif;
+  color: #2b1608;
+}
+
+.letter__error {
+  min-height: 1.3em;
+  margin: calc(6px * var(--s)) 0 0;
+  font-size: 0.95em;
+  font-style: italic;
+  color: #8a1d1d;
+}
+
+.seal-btn {
+  position: absolute;
+  right: 8%;
+  bottom: 10%;
+  width: calc(86px * var(--s) * 1.15);
+  height: calc(86px * var(--s) * 1.15);
+  padding: 0;
+  border: 0;
+  cursor: pointer;
+  background: transparent;
+  transform: rotate(-8deg);
+  filter: drop-shadow(0 8px 8px rgba(0, 0, 0, 0.45));
+  transition: transform 0.2s ease, filter 0.2s ease, opacity 0.2s ease;
+}
+
+.wax {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.seal-btn:hover,
+.seal-btn:focus-visible {
+  transform: rotate(-8deg) translateY(-3px) scale(1.06);
+  filter: drop-shadow(0 12px 12px rgba(0, 0, 0, 0.5)) brightness(1.06);
+  outline: none;
+}
+
+.seal-btn:active {
+  transform: rotate(-8deg) scale(0.94);
+}
+
+.seal-caption {
+  position: absolute;
+  right: 5%;
+  bottom: 5.5%;
+  width: 24%;
+  margin: 0;
+  text-align: center;
+  font-size: 0.74em;
+  letter-spacing: 0.06em;
+  font-style: italic;
+  color: rgba(74, 51, 32, 0.8);
+  pointer-events: none;
+  transition: opacity 0.2s ease;
+}
+
+.is-folded .letter__content,
+.is-folded .seal-btn,
+.is-folded .seal-caption {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.is-folded .letter__sheet {
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.05s linear 0.3s;
+}
+
+.is-flying .letter,
+.is-sent .letter {
+  opacity: 0;
+}
+
+.contact-sent {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  text-align: center;
+  animation: sent-in 1s ease both;
+}
+
+.contact-sent p {
+  margin: 0;
+  font-family: "GameOfThrones", serif;
+  font-size: clamp(1.8rem, 4vw, 2.6rem);
+  letter-spacing: 0.06em;
+  color: #f1e3be;
+  text-shadow: 0 2px 18px rgba(0, 0, 0, 0.8);
+}
+
+.contact-sent small {
+  font-family: "IM Fell English", Georgia, serif;
+  font-size: 1.1rem;
+  font-style: italic;
+  color: #cdbd98;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.8);
+}
+
+.contact-sent .sent-btn {
+  position: relative;
+  margin-top: 22px;
+  width: 500px;
+  height: 200px;
+  cursor: pointer;
+  border: 0;
+  background: url("../images/contact-roll.png") center / 100% 100% no-repeat;
+  filter: drop-shadow(0 8px 10px rgba(0, 0, 0, 0.6));
+  transform: rotate(-1deg);
+  transition: transform 0.2s ease, filter 0.2s ease;
+}
+
+.contact-sent .sent-btn span {
+  position: relative;
+  z-index: 1;
+  top: -24px;
+  font-family: "GameOfThrones", "IM Fell English", serif;
+  font-size: 1rem;
+  letter-spacing: 0.12em;
+  color: #2b1608;
+  -webkit-text-fill-color: #2b1608;
+  transition: color 0.2s ease;
+}
+
+.contact-sent .sent-btn:hover,
+.contact-sent .sent-btn:focus-visible {
+  transform: rotate(-1deg) translateY(-3px) scale(1.04);
+  filter: drop-shadow(0 12px 12px rgba(0, 0, 0, 0.65)) brightness(1.06);
+  outline: none;
+}
+
+.contact-sent .sent-btn:hover span,
+.contact-sent .sent-btn:focus-visible span {
+  color: #6e1d22;
+  -webkit-text-fill-color: #6e1d22;
+}
+
+@keyframes letter-in {
+  from {
+    opacity: 0;
+    transform: rotate(-1.2deg) translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: rotate(-1.2deg) translateY(0);
+  }
+}
+
+@keyframes sent-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .letter-stage,
+  .contact-sent {
+    animation: none;
+  }
+}
+
+@media (max-width: 900px) {
+  .contact {
+    --s: 1;
     justify-content: center;
-    background-color: black;
-    box-sizing: border-box;
+    padding: 0 20px;
+  }
 }
 
-.contact-con {
-    background-color: #F3F4F6;
-    width: 40%;
-    height: 620px;
-    margin: 100px;
-    padding: 40px;
-    display: flex;
-    flex-direction: column;
-    gap: 20px;
-    border-radius: 20px;
-    border: 0.6px solid rgba(139, 5, 5, 0.192);
-    box-sizing: border-box;
-}
+@media (max-width: 640px) {
+  .contact {
+    --s: 1;
+    height: auto;
+    min-height: 100vh;
+    padding-top: 100px;
+    padding-bottom: 40px;
+  }
 
-.contact-con h2 {
-    font-size: 42px;
-    font-family: "VT323", monospace;
-    font-weight: 500;
-    color: #26175c;
-    font-style: normal;
-}
+  .letter__sheet {
+    aspect-ratio: auto;
+    min-height: 560px;
+    padding: 44px 34px 100px;
+    background-size: 100% 100%;
+    font-size: 1rem;
+  }
 
-.contact-con p {
-    font-size: 15px;
-    font-family: "VT323", monospace;
-    font-weight: 400;
-    color: rgba(0, 0, 0, 0.747);
-    font-style: normal;
-}
+  .row {
+    grid-template-columns: 1fr;
+  }
 
-.contact-form {
-    width: 100%;
-    display: flex;
-    flex-direction: column;
-    gap: 20px;
-    box-sizing: border-box;
-}
+  .letter__initial {
+    width: 58px;
+    height: 58px;
+  }
 
+  .letter__head h1 {
+    font-size: 1.3rem;
+  }
 
-.contact-form .wow {
-    width: 100%;
-    display: flex;
-    flex-direction: row;
-    gap: 10px;
-    box-sizing: border-box;
-}
+  .seal-btn {
+    right: 8%;
+    bottom: 7%;
+    width: 74px;
+    height: 74px;
+  }
 
-.contact-form .field {
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-    box-sizing: border-box;
-    flex: 1;
-    min-width: 0; 
-}
-
-.contact-form .field label {
-    font-family: "VT323", monospace;
-    font-weight: 600;
-    font-size: 20px;
-}
-
-.contact-form .field input,
-.contact-form .field textarea {
-    width: 100%;
-    height: 41px;
-    border: 0.6px solid rgba(31, 6, 78, 0.247);
-    border-radius: 10px;
-    box-sizing: border-box;
-    padding: 0 10px;
-    font-family: "VT323", monospace;
-    font-size: 16px;
-}
-
-.contact-form .field textarea {
-    height: 100px;
-    padding: 10px;
-    resize: none;
-}
-
-.contact-form button {
-    height: 42px;
-    width: 135px;
-    background-color: #26175c;
-    font-size: 18px;
-    font-family: "VT323", monospace;
-    font-weight: 600;
-    color: white;
-    border: none;
-    box-shadow: 2px 2px 2px rgb(10, 5, 85);
-    border-radius: 14px;
-    cursor: pointer;
-}
-
-
-@media (max-width: 1024px) {
-    .contact-con {
-        width: 60%;
-        height: auto;
-        margin: 50px auto;
-        padding: 30px;
-    }
-
-    .contact-con h2 {
-        font-size: 36px;
-    }
-
-    .contact-form .wow {
-        flex-direction: column;
-        gap: 15px;
-    }
-
-    .contact-form button {
-        width: 100%;
-        font-size: 16px;
-    }
-
-    .contact-form .field textarea {
-        height: 80px;
-    }
-}
-
-/* ── MOBILE ── */
-@media (max-width: 767px) {
-    .contact {
-        align-items: flex-start;
-        padding: 20px 0;
-    }
-
-    .contact-con {
-        width: 90%;
-        height: auto;
-        margin: 20px auto;
-        padding: 20px;
-        overflow: hidden;
-    }
-
-    .contact-con h2 {
-        font-size: 28px;
-    }
-
-    .contact-con p {
-        display: none;
-    }
-
-    .contact-form .wow {
-        flex-direction: column;
-        gap: 12px;
-    }
-
-    .contact-form .field {
-        width: 100%;
-        flex: none;
-    }
-
-    .contact-form .field input,
-    .contact-form .field textarea {
-        width: 100%;
-        box-sizing: border-box;
-    }
-
-    .contact-form .field label {
-        font-size: 16px;
-    }
-
-    .contact-form .field textarea {
-        height: 70px;
-    }
-
-    .contact-form button {
-        width: 100%;
-        font-size: 16px;
-    }
+  .seal-caption {
+    bottom: 3%;
+  }
 }

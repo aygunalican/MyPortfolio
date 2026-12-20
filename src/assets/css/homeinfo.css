@@ -1,0 +1,91 @@
+.home-info-wrap {
+  perspective: 800px;
+  width: min(72vw, 420px);
+  pointer-events: none;
+}
+
+body.is-loading .home-info-wrap {
+  opacity: 0;
+  visibility: hidden;
+}
+
+
+.scroll-box {
+  container-type: inline-size;
+  position: relative;
+  width: 100%;
+  aspect-ratio: 5 / 2;
+  background: url("../images/scroll.png") no-repeat center center;
+  background-size: 100% 100%;
+  filter: drop-shadow(0 14px 22px rgba(0, 0, 0, 0.55));
+  transform-style: preserve-3d;
+  animation: windSway 5s ease-in-out infinite;
+}
+
+.scroll-inner {
+  position: absolute;
+  inset: 5.5cqw 13cqw 6.5cqw;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: safe center; 
+  gap: 1.2cqw;
+  text-align: center;
+  overflow: hidden;
+  animation: text-swap 0.45s ease both;
+}
+
+.scroll-text {
+  margin: 0;
+  font-family: "GameOfThrones", serif;
+  color: #2b1a0f;
+  font-size: 3.6cqw;
+  line-height: 1.2;
+  letter-spacing: 0.02em;
+  text-wrap: balance;
+}
+
+.scroll-text span {
+  font-weight: bold;
+  font-size: 1.15em;
+  color: #6e1d22;
+}
+
+.scroll-btn {
+  pointer-events: auto;
+  flex: none;
+  font-family: "GameOfThrones", serif;
+  color: #5a2a1a;
+  text-decoration: underline;
+  text-underline-offset: 0.4cqw;
+  font-size: 3cqw;
+  letter-spacing: 0.08em;
+  cursor: pointer;
+  transition: opacity 0.2s ease;
+}
+
+.scroll-btn:hover,
+.scroll-btn:focus-visible {
+  opacity: 0.6;
+  outline: none;
+}
+
+@keyframes windSway {
+  0%   { transform: rotate(-2deg) rotateY(-4deg) translateX(-2px); }
+  25%  { transform: rotate(1deg) rotateY(3deg) translateX(3px); }
+  50%  { transform: rotate(-1deg) rotateY(-2deg) translateX(-1px); }
+  75%  { transform: rotate(2deg) rotateY(4deg) translateX(2px); }
+  100% { transform: rotate(-2deg) rotateY(-4deg) translateX(-2px); }
+}
+
+@keyframes text-swap {
+  from { opacity: 0; transform: translateY(6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scroll-box,
+  .scroll-inner {
+    animation: none;
+  }
+}

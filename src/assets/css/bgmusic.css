@@ -1,0 +1,46 @@
+.bgm-btn {
+  position: fixed;
+  right: clamp(14px, 2vw, 28px);
+  bottom: clamp(14px, 2.5vh, 28px);
+  z-index: 10001;
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  padding: 0;
+  color: #f1e6c8;
+  background: rgba(8, 10, 16, 0.6);
+  border: 1px solid rgba(232, 180, 90, 0.55);
+  border-radius: 50%;
+  cursor: pointer;
+  backdrop-filter: blur(4px);
+  transition: background 0.25s ease, border-color 0.25s ease, transform 0.25s ease,
+    color 0.25s ease;
+}
+
+.bgm-btn:hover {
+  background: rgba(8, 10, 16, 0.85);
+  border-color: rgba(232, 180, 90, 0.95);
+  transform: scale(1.06);
+}
+
+.bgm-btn:focus-visible {
+  outline: 2px solid #e6c36a;
+  outline-offset: 3px;
+}
+
+
+.bgm-btn:not(.on) {
+  color: rgba(241, 230, 200, 0.55);
+  border-color: rgba(232, 180, 90, 0.3);
+}
+
+
+.bgm-btn.waiting {
+  animation: bgmPulse 2s ease-in-out infinite;
+}
+
+@keyframes bgmPulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(232, 180, 90, 0); }
+  50% { box-shadow: 0 0 14px 3px rgba(232, 180, 90, 0.5); }
+}

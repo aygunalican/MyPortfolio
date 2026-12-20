@@ -1,0 +1,185 @@
+.loader {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background: #0b0d12;
+  opacity: 1;
+  transform: scale(1);
+  transition:
+    opacity 1.2s ease 0.1s,
+    filter 1.2s ease 0.1s,
+    transform 1.2s ease 0.1s;
+}
+
+.loader.is-waiting {
+  cursor: pointer;
+}
+
+.loader.leaving {
+  opacity: 0;
+  filter: blur(18px);
+  transform: scale(1.06);
+  pointer-events: none;
+}
+
+.loader-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  user-select: none;
+  pointer-events: none;
+}
+
+.loader-shade {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    ellipse at center,
+    rgba(0, 0, 0, 0.5) 0%,
+    rgba(0, 0, 0, 0.35) 45%,
+    rgba(0, 0, 0, 0.7) 100%
+  );
+}
+
+
+.loader-snow {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.loader-snow canvas {
+  display: block;
+  width: 100% !important;
+  height: 100% !important;
+}
+
+
+body:not(.is-loading) .app-header,
+body:not(.is-loading) .home-info-wrap {
+  transition: opacity 1s ease 0.3s;
+}
+
+
+body.is-loading .app-header,
+body.is-loading .home-info-wrap {
+  opacity: 0;
+  pointer-events: none;
+  transition: none;
+}
+
+.loader-content {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 22px;
+  padding: 0 20px;
+  text-align: center;
+  animation: contentIn 1.2s ease both;
+}
+
+.loader-title {
+  margin: 0;
+  font-family: "GameOfThrones", serif;
+  font-weight: normal;
+  font-size: clamp(1.8rem, 5.5vw, 3.4rem);
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #f4f4f4;
+  text-shadow:
+    0 2px 18px rgba(0, 0, 0, 0.8),
+    0 0 14px rgba(255, 255, 255, 0.35),
+    0 0 40px rgba(255, 255, 255, 0.15);
+}
+
+.sword {
+  --t: clamp(52px, 9vw, 96px);
+  position: relative;
+  width: calc(var(--t) * 4.608);
+  height: var(--t);
+  filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.85));
+}
+
+.sword-inner {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: var(--t);
+  height: calc(var(--t) * 4.608);
+  transform: translate(-50%, -50%) rotate(-90deg);
+}
+
+.sword-inner img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  user-select: none;
+}
+
+.sword-base {
+  filter: grayscale(1) brightness(0.4) contrast(1.1);
+}
+
+.sword-hot {
+  filter: sepia(1) saturate(6) hue-rotate(-18deg) brightness(1.15)
+    drop-shadow(0 0 8px rgba(255, 120, 20, 0.9));
+  animation: hotFlicker 0.9s ease-in-out infinite;
+  transition: clip-path 0.25s ease-out;
+}
+
+.loader-percent {
+  margin: 0;
+  font-family: "GameOfThrones", serif;
+  font-size: 1.6rem;
+  letter-spacing: 0.15em;
+  color: #e8b45a;
+  text-shadow: 0 0 10px rgba(255, 140, 30, 0.5), 0 2px 8px rgba(0, 0, 0, 0.8);
+}
+
+.loader-sub {
+  margin: 0;
+  font-family: "GameOfThrones", serif;
+  font-size: 0.95rem;
+  letter-spacing: 0.2em;
+  color: rgba(230, 218, 190, 0.9);
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.8);
+  animation: subPulse 2.2s ease-in-out infinite;
+}
+
+
+.loader-sub.is-prompt {
+  font-size: 1.05rem;
+  color: #f4e3b2;
+  text-shadow:
+    0 0 12px rgba(255, 190, 80, 0.55),
+    0 2px 8px rgba(0, 0, 0, 0.85);
+  animation: promptPulse 1.6s ease-in-out infinite;
+}
+@keyframes hotFlicker {
+  0%, 100% { opacity: 0.9; }
+  50% { opacity: 1; }
+}
+
+@keyframes subPulse {
+  0%, 100% { opacity: 0.5; }
+  50% { opacity: 1; }
+}
+
+@keyframes promptPulse {
+  0%, 100% { opacity: 0.55; transform: translateY(0); }
+  50% { opacity: 1; transform: translateY(-2px); }
+}
+
+@keyframes contentIn {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: translateY(0); }
+}

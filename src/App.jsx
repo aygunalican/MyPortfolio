@@ -1,31 +1,36 @@
-import { useState } from 'react'
-import Header from './layout/Header'
-import Footer from './layout/Footer'
-import Home from './pages/Home'
-import './assets/css/app.css'
-import Services from './pages/Services'
-import ExperienceEducation from './pages/ExperienceEducation'
-import Skills from './pages/Skills'
-import Contact from './pages/Contact'
-import Works from './pages/Works'
+import { Routes, Route, useLocation } from "react-router-dom";
+import Header from "./layout/Header";
+import Home from "./pages/Home";
+import About from "./pages/About";
+import PageLoader from "./components/PageLoader";
+import SoundSystem from "./components/SoundSystem";
+import ProjectsMap from "./pages/ProjectsMap";
+import Contact from "./pages/Contact";
+// import Projects from "./pages/Projects";
+// import Contact from "./pages/Contact";
 
 function App() {
-  const [count, setCount] = useState(0)
+  const { pathname } = useLocation();
 
   return (
     <>
-    <div className="app">
-   <Header />
-   <Home />
-   </div>
-   <Services />
-   <Works />
-   <ExperienceEducation />
-   <Skills />
-   <Contact />
-   <Footer />
+
+      <SoundSystem />
+      <PageLoader key={pathname} />
+
+      <div className="app-header">
+        <Header />
+      </div>
+
+      <Routes>
+        <Route path="/" element={<Home />} />
+        <Route path="/about" element={<About />} />
+        <Route path="/projects" element={<ProjectsMap />} />
+        <Route path="/contact" element={<Contact />} />
+
+      </Routes>
     </>
-  )
+  );
 }
 
-export default App
+export default App;

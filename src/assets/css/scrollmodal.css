@@ -1,0 +1,203 @@
+.scroll-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0, 0, 0, 0.72);
+  backdrop-filter: blur(4px);
+  animation: overlayIn 0.6s ease forwards;
+}
+
+.scroll-overlay.closing {
+  animation: overlayOut 0.6s ease 0.85s forwards;
+}
+
+.scroll-modal {
+  position: relative;
+  height: min(92vh, 920px);
+  aspect-ratio: 736 / 990;
+  max-width: 96vw;
+  filter: drop-shadow(0 20px 40px rgba(0, 0, 0, 0.7));
+}
+
+.scroll-reveal {
+  position: absolute;
+  inset: 0;
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+  animation: unroll 2s cubic-bezier(0.45, 0.05, 0.3, 1) forwards;
+}
+
+.scroll-modal.closing .scroll-reveal {
+  animation: rollUp 1s cubic-bezier(0.55, 0.05, 0.45, 1) 0.35s forwards;
+}
+
+.scroll-content {
+  --paper-top: 12%;
+  --paper-bottom: 12%;
+  --fade: 18px;
+
+  position: absolute;
+  top: var(--paper-top);
+  bottom: var(--paper-bottom);
+  left: 0;
+  right: 0;
+  padding: var(--fade) 18% var(--fade);
+  overflow-y: auto;
+  color: #3b2412;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(0.8rem, 1.6vh, 1.05rem);
+  line-height: 1.55;
+  scrollbar-width: none;
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    transparent 0,
+    #000 var(--fade),
+    #000 calc(100% - var(--fade)),
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    to bottom,
+    transparent 0,
+    #000 var(--fade),
+    #000 calc(100% - var(--fade)),
+    transparent 100%
+  );
+}
+
+.scroll-content::-webkit-scrollbar {
+  display: none;
+}
+
+.scroll-content h2,
+.scroll-content h3 {
+  font-family: "GameOfThrones", serif;
+  letter-spacing: 2px;
+  margin: 0.9em 0 0.3em;
+  color: #2a1608;
+}
+
+.scroll-title {
+  text-align: center;
+  font-size: 1.8em;
+  margin-top: 0;
+}
+
+.scroll-content p {
+  margin: 0.4em 0;
+}
+
+.scroll-content a {
+  color: #5a1612;
+  text-decoration: underline;
+  text-decoration-color: rgba(90, 22, 18, 0.45);
+  text-underline-offset: 3px;
+  cursor: pointer;
+  transition: color 0.2s ease, text-decoration-color 0.2s ease;
+}
+
+.scroll-content a:hover,
+.scroll-content a:focus-visible {
+  color: #8a1d1d;
+  text-decoration-color: currentColor;
+  outline: none;
+}
+
+.ink {
+  opacity: 0;
+  clip-path: inset(0 100% 0 0);
+  filter: blur(3px);
+  animation: inkWrite 1s ease-out forwards;
+}
+
+.scroll-modal.closing .ink {
+  animation: inkFade 0.6s ease forwards !important;
+  animation-delay: 0s !important;
+}
+
+.scroll-close {
+  position: absolute;
+  top: 6%;
+  right: 8%;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 1px solid rgba(59, 36, 18, 0.6);
+  background: rgba(59, 36, 18, 0.85);
+  color: #e8d9b0;
+  font-size: 1rem;
+  cursor: pointer;
+  z-index: 3;
+  opacity: 0;
+  animation: overlayIn 0.5s ease 2s forwards;
+}
+
+.scroll-modal.closing .scroll-close {
+  animation: none;
+  opacity: 0;
+  pointer-events: none;
+}
+
+@keyframes overlayIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes overlayOut {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes unroll {
+  from {
+    clip-path: inset(0 0 88% 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+@keyframes rollUp {
+  from {
+    clip-path: inset(0 0 0 0);
+  }
+  to {
+    clip-path: inset(0 0 88% 0);
+  }
+}
+
+@keyframes inkWrite {
+  from {
+    opacity: 0;
+    clip-path: inset(0 100% 0 0);
+    filter: blur(3px);
+  }
+  to {
+    opacity: 1;
+    clip-path: inset(0 0 0 0);
+    filter: blur(0);
+  }
+}
+
+@keyframes inkFade {
+  from {
+    opacity: 1;
+    clip-path: inset(0 0 0 0);
+    filter: blur(0);
+  }
+  to {
+    opacity: 0;
+    clip-path: inset(0 0 0 0);
+    filter: blur(3px);
+  }
+}
